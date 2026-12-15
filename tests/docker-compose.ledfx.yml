@@ -1,0 +1,12 @@
+# Throwaway LedFx instance for testing (LedFx is just one example Sendspin client).
+#   docker compose -f tests/docker-compose.ledfx.yml up -d
+# Open http://localhost:8888, then Settings -> Features -> Sendspin -> Add server:
+#   ws://host.docker.internal:8927/sendspin   (Docker Desktop; on Linux use the host IP)
+# and select it under Settings -> Audio.
+services:
+  ledfx:
+    image: ghcr.io/ledfx/ledfx:latest  # needs LedFx >= 2.2.1 for Sendspin
+    ports:
+      - "8888:8888"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
