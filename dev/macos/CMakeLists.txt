@@ -73,7 +73,8 @@ add_subdirectory("${REPO_ROOT}/src/sendspin" sendspin)
 
 configure_file("${REPO_ROOT}/src/plugin-support.c.in" plugin-support.c @ONLY)
 file(
-  WRITE "${CMAKE_BINARY_DIR}/obsconfig/obsconfig.h"
+  WRITE
+  "${CMAKE_BINARY_DIR}/obsconfig/obsconfig.h"
   "#pragma once\n#define OBS_RELEASE_CANDIDATE 0\n#define OBS_BETA 0\n"
 )
 

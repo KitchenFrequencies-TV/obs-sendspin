@@ -27,6 +27,8 @@ target_compile_features(sendspin PUBLIC cxx_std_17)
 set_target_properties(sendspin PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(sendspin PUBLIC "${CMAKE_CURRENT_LIST_DIR}/..")
 target_link_libraries(sendspin PUBLIC ixwebsocket nlohmann_json::nlohmann_json PRIVATE monocypher)
+# windows.h (pulled in by IXWebSocket) defines min/max macros that break std::min/std::max.
+target_compile_definitions(sendspin PUBLIC $<$<PLATFORM_ID:Windows>:NOMINMAX>)
 
 if(APPLE)
   target_link_libraries(sendspin PUBLIC "-framework Security")
